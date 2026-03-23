@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Success Learning – Learn from India's Best Teachers</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS Library (Animate on Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- SweetAlert2 for beautiful popups -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f97316;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+            background: rgba(255,255,255,0.96);
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f97316, #ef4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            cursor: pointer;
+        }
+        .nav-links a {
+            margin-left: 32px;
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        .nav-links a:hover { color: #f97316; }
+        .btn-trial {
+            background: #f97316;
+            padding: 10px 20px;
+            border-radius: 40px;
+            color: white !important;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-trial:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(249,115,22,0.3);
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 40px;
+            gap: 40px;
+        }
+        .hero-content {
+            flex: 1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-content h1 span {
+            background: linear-gradient(120deg, #f97316, #dc2626);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .stats {
+            display: flex;
+            gap: 32px;
+            margin: 30px 0;
+        }
+        .stat-item {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #f97316;
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+            min-height: 300px;
+        }
+        .floating-card {
+            background: white;
+            border-radius: 24px;
+            padding: 16px 20px;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: float 4s infinite ease-in-out;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .floating-card:hover {
+            transform: scale(1.05);
+            background: #fff7ed;
+        }
+        .card1 { top: 20px; left: 10px; animation-delay: 0s; }
+        .card2 { bottom: 40px; right: 20px; animation-delay: 1s; }
+        .card3 { top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: 2s; background: #fef3e8; border-left: 4px solid #f97316; }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: #f97316;
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+
+        .programs-grid, .subjects-grid, .faculty-grid, .testimonials-grid, .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        .program-card, .subject-card, .faculty-card, .testimonial-card, .pricing-card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+            cursor: pointer;
+        }
+        .program-card:hover, .subject-card:hover, .faculty-card:hover, .pricing-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 24px 36px -12px rgba(249,115,22,0.2);
+            border-color: #fed7aa;
+        }
+        .program-icon, .subject-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        .hot-badge {
+            background: #f97316;
+            color: white;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .explore-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #f97316;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .explore-link:hover {
+            transform: translateX(5px);
+        }
+
+        .faculty-card {
+            text-align: center;
+        }
+        .faculty-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(145deg, #ffedd5, #fff7ed);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 48px;
+            color: #f97316;
+        }
+
+        .cta-section {
+            background: linear-gradient(120deg, #1e293b, #0f172a);
+            border-radius: 48px;
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            margin: 60px 0;
+            cursor: pointer;
+        }
+        .cta-section input {
+            padding: 14px 24px;
+            border-radius: 60px;
+            border: none;
+            width: 280px;
+            margin: 20px 12px;
+        }
+        .btn-glow {
+            background: #f97316;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: bold;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-glow:hover {
+            background: #ea580c;
+            transform: scale(1.03);
+            box-shadow: 0 0 15px rgba(249,115,22,0.6);
+        }
+
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .social-icons i {
+            font-size: 24px;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .social-icons i:hover {
+            transform: translateY(-3px);
+            color: #f97316;
+        }
+
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 12px; padding: 16px; }
+            .nav-links a { margin: 0 12px; font-size: 14px; }
+            .hero { flex-direction: column; text-align: center; padding: 30px 20px; }
+            .hero-image { display: none; }
+            .stats { justify-content: center; flex-wrap: wrap; }
+            .section-title { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo" onclick="showInfo('logo')"><i class="fas fa-chalkboard-teacher"></i> Success Learning</div>
+    <div class="nav-links">
+        <a onclick="showInfo('home')">Home</a>
+        <a onclick="showInfo('programs')">Programs</a>
+        <a onclick="showInfo('subjects')">Subjects</a>
+        <a onclick="showInfo('teachers')">Teachers</a>
+        <a onclick="showFreeTrial()" class="btn-trial"><i class="fas fa-play"></i> Free Trial</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="hero">
+        <div class="hero-content">
+            <div class="stats">
+                <div class="stat-item" onclick="showStatDetails('students')"><div class="stat-number">5M+</div><div>Students</div></div>
+                <div class="stat-item" onclick="showStatDetails('success')"><div class="stat-number">98%</div><div>Success Rate</div></div>
+                <div class="stat-item" onclick="showStatDetails('teachers')"><div class="stat-number">1200+</div><div>Expert Teachers</div></div>
+                <div class="stat-item" onclick="showStatDetails('rating')"><div class="stat-number">4.8★</div><div>App Rating</div></div>
+            </div>
+            <h1>Learn from <span>India's Best Teachers</span>. Succeed.</h1>
+            <p style="font-size: 18px; margin: 20px 0;">Personalised live classes, doubt-solving sessions, and adaptive tests — crafted for Classes 6–12, JEE, NEET, and more. Your success is our mission.</p>
+            <button class="btn-glow" onclick="showFreeTrial()" style="margin-top: 12px;"><i class="fas fa-graduation-cap"></i> Start Learning for ₹0</button>
+        </div>
+        <div class="hero-image">
+            <div class="floating-card card1" onclick="showInfo('successRate')"><i class="fas fa-chart-line" style="font-size: 28px; color:#f97316;"></i> <strong>98% Success Rate</strong></div>
+            <div class="floating-card card2" onclick="showInfo('liveClasses')"><i class="fas fa-video" style="font-size: 28px; color:#f97316;"></i> <strong>Live Classes</strong></div>
+            <div class="floating-card card3" onclick="showInfo('aiTests')"><i class="fas fa-brain"></i> <strong>AI Adaptive Tests</strong></div>
+        </div>
+    </div>
+
+    <div data-aos="fade-up" style="background: #fff7ed; border-radius: 48px; padding: 40px; text-align: center; margin: 40px 0;">
+        <i class="fas fa-book-open" style="font-size: 42px; color:#f97316;"></i>
+        <h2 style="margin: 15px 0;">📚 Book Your Free Session</h2>
+        <p>Learn from India's best teachers — no cost, no commitment. ✅ No spam. 100% free. Counselor will call you.</p>
+        <div style="margin-top: 20px;">
+            <input type="tel" id="phoneNumber" placeholder="Enter mobile number" maxlength="10">
+            <button class="btn-glow" onclick="requestCallback()">Request Callback</button>
+        </div>
+    </div>
+
+    <h2 class="section-title" data-aos="fade-up">Our Programs</h2>
+    <div class="programs-grid">
+        <div class="program-card" data-aos="zoom-in" data-aos-delay="100" onclick="showProgramDetails('class6-10')">
+            <div class="program-icon">📐</div>
+            <h3>Classes 6–10</h3>
+            <p>Master school syllabus with live classes, videos, and personalised doubt solving aligned with CBSE & State boards.</p>
+            <span class="explore-link">Explore →</span>
+        </div>
+        <div class="program-card" data-aos="zoom-in" data-aos-delay="200" onclick="showProgramDetails('jee-neet')">
+            <div class="program-icon">🔬</div>
+            <div class="hot-badge">HOT</div>
+            <h3>JEE / NEET Prep</h3>
+            <p>Structured 2-year and crash-course programs for IIT-JEE & NEET with India's top faculty and proven results.</p>
+            <span class="explore-link">Explore →</span>
+        </div>
+        <div class="program-card" data-aos="zoom-in" data-aos-delay="300" onclick="showProgramDetails('class1-5')">
+            <div class="program-icon">🌱</div>
+            <h3>Classes 1–5</h3>
+            <p>Engaging, story-based early learning programs that build strong conceptual foundations with fun activities.</p>
+            <span class="explore-link">Explore →</span>
+        </div>
+        <div class="program-card" data-aos="zoom-in" data-aos-delay="400" onclick="showProgramDetails('boards')">
+            <div class="program-icon">🏛️</div>
+            <h3>Boards Special</h3>
+            <p>Intensive Class 10 & 12 Board exam programs with previous year paper analysis, mock tests & personal mentors.</p>
+            <span class="explore-link">Explore →</span>
+        </div>
+        <div class="program-card" data-aos="zoom-in" data-aos-delay="500" onclick="showProgramDetails('competitive')">
+            <div class="program-icon">💼</div>
+            <h3>Competitive Exams</h3>
+            <p>Banking, SSC, UPSC, and more — structured courses for government exam aspirants with expert guidance.</p>
+            <span class="explore-link">Explore →</span>
+        </div>
+        <div class="program-card" data-aos="zoom-in" data-aos-delay="600" onclick="showProgramDetails('coding')">
+            <div class="program-icon">💻</div>
+            <h3>Coding & Skills</h3>
+            <p>Future-ready programs in Python, Web Development, and AI basics for students from Class 6 onwards.</p>
+            <span class="explore-link">Explore →</span>
+        </div>
+    </div>
+
+    <h2 class="section-title" data-aos="fade-up">Subjects</h2>
+    <div class="subjects-grid">
+        <div class="subject-card" data-aos="flip-left" onclick="showSubjectDetails('mathematics')"><i class="fas fa-calculator subject-icon"></i><h3>Mathematics</h3></div>
+        <div class="subject-card" data-aos="flip-left" data-aos-delay="50" onclick="showSubjectDetails('physics')"><i class="fas fa-atom subject-icon"></i><h3>Physics</h3></div>
+        <div class="subject-card" data-aos="flip-left" data-aos-delay="100" onclick="showSubjectDetails('chemistry')"><i class="fas fa-flask subject-icon"></i><h3>Chemistry</h3></div>
+        <div class="subject-card" data-aos="flip-left" data-aos-delay="150" onclick="showSubjectDetails('biology')"><i class="fas fa-dna subject-icon"></i><h3>Biology</h3></div>
+        <div class="subject-card" data-aos="flip-left" data-aos-delay="200" onclick="showSubjectDetails('english')"><i class="fas fa-book subject-icon"></i><h3>English</h3></div>
+        <div class="subject-card" data-aos="flip-left" data-aos-delay="250" onclick="showSubjectDetails('social')"><i class="fas fa-globe subject-icon"></i><h3>Social Science</h3></div>
+    </div>
+
+    <h2 class="section-title" data-aos="fade-up">The Success Learning Advantage</h2>
+    <div class="programs-grid" style="margin-bottom: 40px;">
+        <div class="program-card" data-aos="fade-right" onclick="showAdvantage('personalized')"><i class="fas fa-robot" style="font-size: 42px;"></i><h3>Personalised Learning</h3><p>AI-powered adaptive tests identify weak areas and craft a custom study plan for every student.</p></div>
+        <div class="program-card" data-aos="fade-up" onclick="showAdvantage('live')"><i class="fas fa-chalkboard-user" style="font-size: 42px;"></i><h3>LIVE Interactive Classes</h3><p>Attend real-time live sessions with doubts resolved instantly by expert teachers.</p></div>
+        <div class="program-card" data-aos="fade-left" onclick="showAdvantage('anywhere')"><i class="fas fa-mobile-alt" style="font-size: 42px;"></i><h3>Learn Anywhere</h3><p>Study on mobile, tablet, or desktop — offline downloads available for uninterrupted learning.</p></div>
+    </div>
+
+    <h2 class="section-title" data-aos="fade-up">India's Best Teachers</h2>
+    <div class="faculty-grid">
+        <div class="faculty-card" data-aos="zoom-in-up" onclick="showFacultyDetails('arvind')"><div class="faculty-avatar"><i class="fas fa-user-graduate fa-3x"></i></div><h3>Dr. Arvind Sharma</h3><p>Physics | IIT Delhi | 18 yrs exp.<br>500+ JEE Rankers</p></div>
+        <div class="faculty-card" data-aos="zoom-in-up" data-aos-delay="100" onclick="showFacultyDetails('meena')"><div class="faculty-avatar"><i class="fas fa-user-tie fa-3x"></i></div><h3>Prof. Meena Iyer</h3><p>Chemistry | NIT Trichy | NEET Specialist</p></div>
+        <div class="faculty-card" data-aos="zoom-in-up" data-aos-delay="200" onclick="showFacultyDetails('rohit')"><div class="faculty-avatar"><i class="fas fa-chalkboard fa-3x"></i></div><h3>Mr. Rohit Gupta</h3><p>Mathematics | IIT Bombay | Olympiad Coach</p></div>
+        <div class="faculty-card" data-aos="zoom-in-up" data-aos-delay="300" onclick="showFacultyDetails('priya')"><div class="faculty-avatar"><i class="fas fa-microscope fa-3x"></i></div><h3>Dr. Priya Nair</h3><p>Biology | AIIMS | Top NEET Educator</p></div>
+    </div>
+
+    <h2 class="section-title" data-aos="fade-up">Student Stories</h2>
+    <div class="testimonials-grid">
+        <div class="testimonial-card" data-aos="flip-right" onclick="showTestimonialDetails(1)">★★★★★<p>"My daughter improved her Maths score from 62 to 96 in just 3 months. The live classes and doubt sessions made all the difference!"</p><strong>- Ramesh Krishnan, Parent</strong></div>
+        <div class="testimonial-card" data-aos="flip-right" data-aos-delay="100" onclick="showTestimonialDetails(2)">★★★★★<p>"I cracked JEE Advanced with AIR 432. The personalised study plan from Success Learning was a game-changer for me."</p><strong>- Ananya Singh</strong></div>
+        <div class="testimonial-card" data-aos="flip-right" data-aos-delay="200" onclick="showTestimonialDetails(3)">★★★★★<p>"The NEET crash course helped me score 680/720. The teachers explain concepts so clearly — I could study at my own pace."</p><strong>- Kavya Menon</strong></div>
+    </div>
+
+    <h2 class="section-title" data-aos="fade-up">Affordable Plans</h2>
+    <div class="pricing-grid">
+        <div class="pricing-card" data-aos="fade-up" onclick="showPricingDetails('starter')"><h3>Starter</h3><p style="font-size: 32px; font-weight:800;">₹999/<span style="font-size:16px;">month</span></p><ul style="margin-top:20px;"><li>✓ 4 Live Classes/week</li><li>✓ Recorded Lectures</li><li>✓ Monthly Mock Tests</li></ul><button class="btn-glow" style="margin-top:20px; width:100%;" onclick="event.stopPropagation(); showPurchase('starter')">Choose Plan</button></div>
+        <div class="pricing-card" data-aos="fade-up" data-aos-delay="150" style="border-top: 5px solid #f97316;" onclick="showPricingDetails('pro')"><h3>Pro</h3><p style="font-size: 32px; font-weight:800;">₹2,499/<span style="font-size:16px;">month</span></p><ul><li>✓ Unlimited Live Classes</li><li>✓ Daily Doubt Sessions</li><li>✓ Personal Mentor</li></ul><button class="btn-glow" style="margin-top:20px; width:100%;" onclick="event.stopPropagation(); showPurchase('pro')">Get Pro</button></div>
+        <div class="pricing-card" data-aos="fade-up" data-aos-delay="300" onclick="showPricingDetails('elite')"><h3>Elite</h3><p style="font-size: 32px; font-weight:800;">₹4,999/<span style="font-size:16px;">month</span></p><ul><li>✓ All Pro Features</li><li>✓ 1-on-1 Sessions</li><li>✓ Result Guarantee</li></ul><button class="btn-glow" style="margin-top:20px; width:100%;" onclick="event.stopPropagation(); showPurchase('elite')">Join Elite</button></div>
+    </div>
+
+    <div class="cta-section" data-aos="zoom-in">
+        <i class="fas fa-trophy" style="font-size: 48px;"></i>
+        <h2>Start your success story today</h2>
+        <p>First trial class absolutely ₹0. Limited seats for JEE/NEET crash course.</p>
+        <button class="btn-glow" onclick="showFreeTrial()"><i class="fas fa-arrow-right"></i> Enroll Now</button>
+    </div>
+</div>
+
+<footer>
+    <p>© 2025 Success Learning — Empowering India's Future.</p>
+    <div class="social-icons">
+        <i class="fab fa-instagram" onclick="showSocial('instagram')"></i>
+        <i class="fab fa-twitter" onclick="showSocial('twitter')"></i>
+        <i class="fab fa-youtube" onclick="showSocial('youtube')"></i>
+        <i class="fab fa-facebook" onclick="showSocial('facebook')"></i>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: false, mirror: true, offset: 80 });
+
+    function showInfo(type) {
+        const info = {
+            logo: "Success Learning is India's premier online coaching platform with over 5 million students achieving their dreams!",
+            home: "Welcome to Success Learning - Your gateway to academic excellence! We offer comprehensive courses for all grades and competitive exams.",
+            programs: "We offer specialized programs for Classes 1-12, JEE/NEET preparation, competitive exams, and coding skills. Each program is designed by expert educators!",
+            subjects: "We cover all major subjects including Mathematics, Physics, Chemistry, Biology, English, Social Science, Computer Science, and Economics with specialized teachers.",
+            teachers: "Our faculty includes experts from IITs, NITs, AIIMS, and top universities with years of teaching experience and proven results.",
+            successRate: "Our 98% success rate comes from personalized attention, quality content, and dedicated mentorship. Thousands of students have achieved their dreams with us!",
+            liveClasses: "Experience real-time interactive classes with instant doubt resolution. All classes are recorded for revision and available 24/7!",
+            aiTests: "Our AI-powered tests analyze your performance and create personalized study plans to improve weak areas. Smart learning for better results!"
+        };
+        Swal.fire({ title: '📚 Information', text: info[type] || "Explore more about Success Learning!", icon: 'info', confirmButtonColor: '#f97316' });
+    }
+
+    function showStatDetails(type) {
+        const details = {
+            students: "🎓 Over 5 Million students have trusted Success Learning for their educational journey! Join our growing family today.",
+            success: "🏆 98% success rate! Our students consistently achieve top ranks in board exams, JEE, NEET, and other competitive exams.",
+            teachers: "👨‍🏫 1200+ expert teachers from IITs, NITs, AIIMS, and top universities. Each teacher is carefully selected and trained.",
+            rating: "⭐ 4.8 star rating on app stores! Loved by students and parents across India for quality education and support."
+        };
+        Swal.fire({ title: '📊 Achievement', text: details[type], icon: 'success', confirmButtonColor: '#f97316' });
+    }
+
+    function showProgramDetails(program) {
+        const details = {
+            'class6-10': { title: '📐 Classes 6-10 Program', html: '<strong>Complete Foundation Program</strong><br><br>✅ Live interactive classes for all subjects<br>✅ NCERT aligned curriculum<br>✅ Weekly tests & performance analysis<br>✅ Doubt clearing sessions<br>✅ Study material & revision notes<br><br>🎯 <strong>Special:</strong> Personal mentor & parent-teacher meetings<br><br>💰 <strong>Fee:</strong> Starting at ₹999/month' },
+            'jee-neet': { title: '🔬 JEE/NEET Preparation', html: '<strong>India\'s Best JEE/NEET Coaching</strong><br><br>✅ 2-year integrated program<br>✅ Crash courses for quick revision<br>✅ Daily practice problems (DPP)<br>✅ All India Test Series (AITS)<br>✅ Expert faculty from IITs & AIIMS<br><br>🏆 <strong>Success:</strong> 500+ selections in IITs and AIIMS!<br><br>💰 <strong>Fee:</strong> Starting at ₹2,499/month' },
+            'class1-5': { title: '🌱 Classes 1-5 Foundation', html: '<strong>Fun Learning Program</strong><br><br>✅ Story-based animated lessons<br>✅ Activity worksheets & projects<br>✅ Mental ability & reasoning<br>✅ Building strong basics<br>✅ Parent involvement sessions<br><br>🎨 <strong>Special:</strong> Gamified learning experience!<br><br>💰 <strong>Fee:</strong> Starting at ₹799/month' },
+            'boards': { title: '🏛️ Board Exam Special', html: '<strong>Class 10 & 12 Board Program</strong><br><br>✅ Intensive revision courses<br>✅ Previous year paper analysis (last 10 years)<br>✅ Chapter-wise mock tests<br>✅ Writing practice & presentation tips<br>✅ Personal mentors<br><br>🎯 <strong>Achievement:</strong> 95% students scored above 85%!<br><br>💰 <strong>Fee:</strong> Starting at ₹1,999/month' },
+            'competitive': { title: '💼 Competitive Exams', html: '<strong>Government Exam Preparation</strong><br><br>✅ Banking (IBPS, SBI, RBI)<br>✅ SSC (CGL, CHSL, MTS)<br>✅ UPSC (Prelims, Mains)<br>✅ Railway & State exams<br>✅ Mock tests with analysis<br><br>💰 <strong>Fee:</strong> Starting at ₹1,499/month' },
+            'coding': { title: '💻 Coding & Future Skills', html: '<strong>Future-Ready Coding Programs</strong><br><br>✅ Python Programming<br>✅ Web Development<br>✅ AI & Machine Learning basics<br>✅ Game Development<br>✅ Real-world projects<br><br>🚀 <strong>Perfect for:</strong> Class 6 onwards!<br><br>💰 <strong>Fee:</strong> Starting at ₹1,299/month' }
+        };
+        const prog = details[program];
+        Swal.fire({ title: prog.title, html: prog.html, icon: 'success', confirmButtonColor: '#f97316', confirmButtonText: 'Enroll Now', showCancelButton: true }).then((result) => { if (result.isConfirmed) showFreeTrial(); });
+    }
+
+    function requestCallback() {
+        const phone = document.getElementById('phoneNumber').value;
+        if (!phone) Swal.fire({ title: '⚠️ Missing Number', text: 'Please enter your mobile number!', icon: 'warning', confirmButtonColor: '#f97316' });
+        else if (!/^\d{10}$/.test(phone)) Swal.fire({ title: '❌ Invalid Number', text: 'Please enter a valid 10-digit mobile number!', icon: 'error', confirmButtonColor: '#f97316' });
+        else Swal.fire({ title: '✅ Callback Requested!', html: `We'll call you at <strong>${phone}</strong> within 24 hours. Our counselor will help you choose the right program!`, icon: 'success', confirmButtonColor: '#f97316' });
+    }
+
+    function showFreeTrial() { Swal.fire({ title: '🎓 Free Trial Session', html: 'Get your first live class absolutely FREE!<br><br>✅ No credit card required<br>✅ 60-minute live session<br>✅ Choose any subject<br>✅ Learn from top teachers', icon: 'info', confirmButtonColor: '#f97316', confirmButtonText: 'Claim Now' }); }
+    function showSubjectDetails(subject) { const subjects = { mathematics: "Master Mathematics with our expert teachers! Topics: Algebra, Calculus, Trigonometry, Geometry. Live problem-solving sessions available!", physics: "Physics made easy! Learn Mechanics, Optics, Electricity, Modern Physics with experiments and real-life applications!", chemistry: "Chemistry simplified! Physical, Organic & Inorganic chemistry with interactive experiments and daily practice!", biology: "Biology for NEET & Boards! Human physiology, Genetics, Botany, Zoology with diagrams and animations!", english: "Improve English communication, grammar, writing skills, and literature. Special courses for board exams!", social: "History, Geography, Political Science, Economics - learn with stories, maps, and current affairs!" }; Swal.fire({ title: `📖 ${subject.toUpperCase()}`, text: subjects[subject] || "Expert guidance available for this subject!", icon: 'info', confirmButtonColor: '#f97316' }); }
+    function showAdvantage(type) { const adv = { personalized: "AI-powered system identifies your weak areas and creates a custom study plan just for you! Smart learning for faster improvement.", live: "Real-time interactive classes with instant doubt resolution. Ask questions anytime, get answers immediately!", anywhere: "Learn on mobile, tablet, or desktop. Download classes for offline viewing. Study anytime, anywhere!" }; Swal.fire({ title: '✨ Advantage', text: adv[type], icon: 'success', confirmButtonColor: '#f97316' }); }
+    function showFacultyDetails(faculty) { const fac = { arvind: "Dr. Arvind Sharma - Physics Expert from IIT Delhi. 18 years experience. 500+ students cracked JEE under his guidance!", meena: "Prof. Meena Iyer - Chemistry Specialist from NIT Trichy. 14 years experience. Known for making organic chemistry easy!", rohit: "Mr. Rohit Gupta - Mathematics Olympiad Coach from IIT Bombay. 12 years experience. Produced 100+ Olympiad winners!", priya: "Dr. Priya Nair - Biology Expert from AIIMS. 10 years experience. Top NEET educator with 95% success rate!" }; Swal.fire({ title: '👨‍🏫 Faculty Profile', text: fac[faculty], icon: 'info', confirmButtonColor: '#f97316' }); }
+    function showTestimonialDetails(id) { const stories = { 1: "Ramesh Krishnan's daughter improved from 62 to 96 in Maths! Read full story: Regular doubt sessions, personalized attention, and quality teaching made the difference.", 2: "Ananya Singh - JEE Advanced AIR 432! Her success story: Followed personalized study plan, daily practice, and mentorship program religiously.", 3: "Kavya Menon - NEET 680/720! She credits the crash course, expert faculty, and mock tests for her amazing score." }; Swal.fire({ title: '⭐ Student Success Story', text: stories[id], icon: 'success', confirmButtonColor: '#f97316' }); }
+    function showPricingDetails(plan) { const prices = { starter: "Perfect for Classes 6-8! Get 4 live classes/week, recorded lectures, monthly tests, and study materials. Best value for foundation building!", pro: "Most Popular! Unlimited live classes, daily doubt sessions, weekly tests, personal mentor, and printed study material. Ideal for serious students!", elite: "Premium program with 1-on-1 sessions, exam strategy counselling, priority doubt resolution, and result guarantee. For top achievers!" }; Swal.fire({ title: `💰 ${plan.toUpperCase()} Plan Details`, text: prices[plan], icon: 'info', confirmButtonColor: '#f97316' }); }
+    function showPurchase(plan) { Swal.fire({ title: '🎯 Ready to Enroll?', html: `You've selected the <strong>${plan.toUpperCase()}</strong> plan!<br><br>📞 Call us: 1800-123-SUCCESS<br>📧 Email: admissions@successlearning.com<br><br>Our counselor will contact you shortly!`, icon: 'success', confirmButtonColor: '#f97316' }); }
+    function showSocial(platform) { const links = { instagram: "@successlearning_india - Follow for daily tips, success stories, and updates!", twitter: "@SuccessLearning - Join our community for exam updates and motivational content!", youtube: "Success Learning Official - Subscribe for free video lessons, tips, and webinars!", facebook: "Success Learning India - Like our page for parent tips and student achievements!" }; Swal.fire({ title: `📱 Follow us on ${platform.toUpperCase()}`, text: links[platform], icon: 'info', confirmButtonColor: '#f97316' }); }
+</script>
+</body>
+</html>
